@@ -36,7 +36,7 @@ export default function Footer() {
           <div className="flex gap-5">
             <motion.a
               whileHover={{ scale: 1.2, rotate: 5 }}
-              href="https://www.facebook.com/anoir.taktak"
+              href="https://www.facebook.com/anoir.lm10"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-blue-500 transition"
@@ -54,7 +54,7 @@ export default function Footer() {
             </motion.a>
             <motion.a
               whileHover={{ scale: 1.2, rotate: 5 }}
-              href="https://linkedin.com/in/anoirtaktak"
+              href="http://www.linkedin.com/in/anoirtaktak/fr"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-blue-400 transition"

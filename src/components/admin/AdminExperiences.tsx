@@ -6,12 +6,17 @@ import { useAdminData } from "../../hooks/useAdminData";
 import { ExperienceData, LocalizedText } from "../../types/adminData";
 import { LocalizedInput } from "../../context/LocalizedInput";
 import { Plus, Trash2 } from "lucide-react";
+import { useAdminContext } from "../../context/AdminDataContext";
+
+
+
 
 // Explication : Gère la section Expériences avec CRUD, rôle multilingue et un tableau de 'bullets' multilingues.
 export default function AdminExperiences() {
     const { theme } = useTheme();
     const isDark = theme === "dark";
-    const { data, updateSection, generateId } = useAdminData();
+    
+    const { data, updateSection, generateId  } = useAdminContext();
     const experiences = data.experiences as ExperienceData[];
 
     const initialLocalizedText: LocalizedText = { fr: "", en: "", de: "", tr: "" };

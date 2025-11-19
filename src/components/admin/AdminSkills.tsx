@@ -5,11 +5,16 @@ import { useTheme } from '../ThemeContext';
 import { useAdminData } from "../../hooks/useAdminData";
 import { CompData, CompType, LocalizedText } from "../../types/adminData";
 import { LocalizedInput } from "../../context/LocalizedInput";
+import { useAdminContext } from "../../context/AdminDataContext";
+
+
+
 // Explication : Gère la section Compétences avec CRUD et champs multilingues.
 export default function AdminSkills() {
     const { theme } = useTheme();
     const isDark = theme === "dark";
-    const { data, updateSection, generateId } = useAdminData();
+    
+    const { data, updateSection , generateId} = useAdminContext();
     const skills = data.skills as CompData[];
 
     const initialLocalizedText: LocalizedText = { fr: "", en: "", de: "", tr: "" };

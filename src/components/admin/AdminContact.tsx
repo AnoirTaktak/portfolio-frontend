@@ -5,11 +5,16 @@ import { useTheme } from '../ThemeContext';
 import { useAdminData } from "../../hooks/useAdminData";
 import { ContactData, LinkData } from "../../types/adminData";
 
+import { useAdminContext } from "../../context/AdminDataContext";
+
+
+
 // Explication : Gère les informations de contact statiques et les liens sociaux (CRUD).
 export default function AdminContact() {
     const { theme } = useTheme();
     const isDark = theme === "dark";
-    const { data, updateSection, generateId } = useAdminData();
+    const { data, updateSection , generateId } = useAdminContext();
+    
     const contactData = data.contact as ContactData;
     const links = data.links as LinkData[];
 

@@ -16,7 +16,7 @@ export interface HeroData {
   title: LocalizedText | string;
   subtitle: LocalizedText | string;
   description: LocalizedText | string;
-  cvLink?: string;
+  cvLink?: LocalizedText | string ;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -59,8 +59,8 @@ export interface FormationData {
  // 🚨 CORRECTION : lieu doit être LocalizedText | string
  lieu: LocalizedText | string; 
  annee: string;
- lienDiplome?: string;
- lienReleve?: string;
+ lienDiplome?: LocalizedText;
+ lienReleve?: LocalizedText;
  createdAt?: string;
  updatedAt?: string;
 }

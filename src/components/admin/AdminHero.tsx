@@ -4,12 +4,14 @@ import { useTheme } from '../ThemeContext';
 import { useAdminData } from "../../hooks/useAdminData";
 import { HeroData } from "../../types/adminData";
 import { LocalizedInput } from "../../context/LocalizedInput";
+import { useAdminContext } from "../../context/AdminDataContext";
+
 
 // Explication : Gère la section statique Hero, principalement des champs multilingues.
 export default function AdminHero() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
-  const { data, updateSection } = useAdminData();
+ const { data, updateSection } = useAdminContext();
   const heroData = data.hero as HeroData;
 
   const updateLocalizedField = (field: keyof Omit<HeroData, 'cvLink' | '_id'>, lang: string, value: string) => {
@@ -50,15 +52,25 @@ export default function AdminHero() {
       />
 
       {/* 4. Lien CV (Statique) */}
-      <div className="p-4 rounded-lg border border-slate-700 bg-slate-800/50">
-        <label className="block text-lg mb-2 text-gray-300">Lien du CV (Chemin ou URL)</label>
-        <input
-          value={heroData.cvLink}
-          onChange={(e) => updateSection('hero', { ...heroData, cvLink: e.target.value })}
-          placeholder="Ex: /assets/mon-cv.pdf"
-          className={inputStyle}
-        />
-      </div>
+    
+
+ <LocalizedInput
+  label="CV"
+  localizedText={heroData.cvLink}
+  onUpdate={(lang, value) =>
+    updateSection("hero", {
+      ...heroData,
+      cvLink: {       // ← corriger ici
+        ...heroData.cvLink,
+        [lang]: value,
+      },
+    })
+  }
+/>
+
+
+
+
     </motion.div>
   );
 }

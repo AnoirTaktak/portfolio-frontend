@@ -109,7 +109,7 @@ export default function Contact() {
           <div className="flex justify-center mt-8 space-x-6">
             <motion.a
               whileHover={{ scale: 1.2, rotate: 5 }}
-              href="https://www.facebook.com/anoir.taktak"
+              href="https://www.facebook.com/anoir.lm10"
               target="_blank"
               rel="noopener noreferrer"
               className="transition text-gray-500 hover:text-blue-600 dark:hover:text-blue-400"
@@ -129,7 +129,7 @@ export default function Contact() {
 
             <motion.a
               whileHover={{ scale: 1.2, rotate: 5 }}
-              href="https://www.linkedin.com/in/anoirtaktak"
+              href="http://www.linkedin.com/in/anoirtaktak/fr"
               target="_blank"
               rel="noopener noreferrer"
               className="transition text-gray-500 hover:text-blue-700 dark:hover:text-blue-500"

@@ -3,9 +3,9 @@
 export interface LocalizedText {
   fr: string;
   en: string;
-  de?: string;
-  tr?: string;
-  [key: string]: string | undefined; // Permet l'accès dynamique
+  de: string;
+  tr: string;
+  [key: string]: string ; // Permet l'accès dynamique
 }
 
 export interface HeroData {
@@ -13,7 +13,7 @@ export interface HeroData {
   title: LocalizedText;
   subtitle: LocalizedText;
   description: LocalizedText;
-  cvLink: string;
+  cvLink: LocalizedText; 
 }
 
 export interface AboutData {
@@ -46,8 +46,8 @@ export interface FormationData {
   titre: LocalizedText;
   lieu: LocalizedText;
   annee: string;
-  lienDiplome: string;
-  lienReleve: string;
+  lienDiplome: LocalizedText;
+  lienReleve: LocalizedText;
 }
 
 export interface ProjectData {

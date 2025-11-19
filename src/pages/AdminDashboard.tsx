@@ -1,8 +1,20 @@
 // src/pages/AdminDashboard.tsx
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { LogOut, UserCheck, Save, Loader2, Home, User, Lightbulb, Briefcase, GraduationCap, Code } from "lucide-react"; 
-import { useAdminData } from "../hooks/useAdminData"; 
+import { 
+    LogOut, 
+    UserCheck, 
+    Save, 
+    Loader2, 
+    Home, 
+    User, 
+    Lightbulb, 
+    Briefcase, 
+    GraduationCap, 
+    Code 
+} from "lucide-react";
+
+import { AdminDataProvider, useAdminContext } from "../context/AdminDataContext";
 
 // --- IMPORTS DES COMPOSANTS ADMIN ---
 import AdminHero from "../components/admin/AdminHero"; 
@@ -13,7 +25,7 @@ import AdminFormations from "../components/admin/AdminFormations";
 import AdminProjects from "../components/admin/AdminProjects"; 
 import AdminContact from "../components/admin/AdminContact"; 
 
-// Définition des sections de navigation
+// --- Définition des sections de navigation ---
 const adminSections = [
     { id: 'hero', name: 'Héros', icon: Home, component: AdminHero },
     { id: 'about', name: 'À Propos', icon: User, component: AdminAbout },
@@ -24,37 +36,32 @@ const adminSections = [
     { id: 'contact', name: 'Contact & Liens', icon: UserCheck, component: AdminContact },
 ];
 
-export default function AdminDashboard() {
-    const { 
-        data, 
-        saveAllChanges, 
-        isLoading, 
-        isSaving, 
-        error 
-    } = useAdminData(); 
-
+// =======================
+// 🎯 Composant principal interne
+// =======================
+function AdminDashboardInner() {
+    const { data, saveAllChanges, isLoading, isSaving, error } = useAdminContext();
     const nav = useNavigate();
     const [activeSection, setActiveSection] = useState(adminSections[0].id);
 
     // Simulation de l'authentification
     useEffect(() => {
         const token = localStorage.getItem("token");
-        if (!token) nav("/admin"); 
+        if (!token) nav("/admin");
     }, [nav]);
     
     const handleLogout = () => {
         localStorage.removeItem("token");
-        nav("/admin");
+        nav("/");
     };
 
     const ActiveComponent = adminSections.find(s => s.id === activeSection)?.component;
 
     return (
-        // Le padding du bas doit être ajusté pour éviter que le contenu ne soit masqué par le footer fixe (ex: p-6 + pb-20)
         <div className="min-h-screen p-6 pb-20 bg-slate-900 text-white font-sans">
             <div className="max-w-7xl mx-auto">
                 
-                {/* L'ancien bloc du titre et des boutons est réduit à juste le titre */}
+                {/* --- Titre principal --- */}
                 <div className="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
                     <h1 className="text-3xl font-bold text-blue-400 flex items-center">
                         <UserCheck className="mr-3" size={30} /> 
@@ -62,10 +69,11 @@ export default function AdminDashboard() {
                     </h1>
                 </div>
 
-                {/* Affichage du statut / Erreur */}
+                {/* --- Statuts & Erreurs --- */}
                 {isLoading && (
                     <div className="p-4 bg-blue-900/50 text-blue-300 rounded mb-4 flex items-center">
-                        <Loader2 className="animate-spin mr-3" size={18} /> Chargement des données du backend...
+                        <Loader2 className="animate-spin mr-3" size={18} /> 
+                        Chargement des données du backend...
                     </div>
                 )}
                 {error && (
@@ -74,7 +82,7 @@ export default function AdminDashboard() {
                     </div>
                 )}
                 
-                {/* Navigation par Onglets */}
+                {/* --- Navigation par Onglets --- */}
                 <nav className="flex space-x-1 mb-6 overflow-x-auto pb-2">
                     {adminSections.map((section) => (
                         <button
@@ -92,17 +100,23 @@ export default function AdminDashboard() {
                     ))}
                 </nav>
 
-                {/* Contenu de la section active */}
+                {/* --- Contenu de la section active --- */}
                 <div className="bg-slate-800/80 p-6 rounded-lg shadow-xl min-h-[60vh]">
-                    {data && ActiveComponent ? <ActiveComponent /> : <p className="text-center py-10 text-slate-400">En attente de chargement des données...</p>}
+                    {data && ActiveComponent ? (
+                        <ActiveComponent />
+                    ) : (
+                        <p className="text-center py-10 text-slate-400">
+                            En attente de chargement des données...
+                        </p>
+                    )}
                 </div>
             </div>
 
-            {/* NOUVEAU PIED DE PAGE FIXE AVEC LES BOUTONS */}
+            {/* --- Pied de page fixe --- */}
             <div className="fixed bottom-0 left-0 right-0 bg-slate-800/95 border-t border-slate-700 shadow-2xl z-50 p-3">
                 <div className="max-w-7xl mx-auto flex justify-end gap-4 items-center">
                     
-                    {/* 1. Bouton d'Enregistrement Global */}
+                    {/* 1. Bouton Sauvegarde Globale */}
                     <button 
                         onClick={saveAllChanges}
                         disabled={isLoading || isSaving || !data} 
@@ -125,10 +139,21 @@ export default function AdminDashboard() {
                         onClick={handleLogout}
                         className="bg-red-600 hover:bg-red-700 transition px-6 py-3 rounded-lg font-bold flex items-center"
                     >
-                         <LogOut size={20} className="mr-2"/> Déconnexion
+                        <LogOut size={20} className="mr-2"/> Déconnexion
                     </button>
                 </div>
             </div>
         </div>
+    );
+}
+
+// =======================
+// 🚀 Composant exporté avec Provider
+// =======================
+export default function AdminDashboard() {
+    return (
+        <AdminDataProvider>
+            <AdminDashboardInner />
+        </AdminDataProvider>
     );
 }

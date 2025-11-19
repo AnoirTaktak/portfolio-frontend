@@ -4,12 +4,16 @@ import { useTheme } from '../ThemeContext';
 import { useAdminData } from "../../hooks/useAdminData";
 import { AboutData } from "../../types/adminData";
 import { LocalizedInput } from "../../context/LocalizedInput";
+import { useAdminContext } from "../../context/AdminDataContext";
+
+
+
 
 // Explication : Gère la section À Propos (description multilingue et URL d'image).
 export default function AdminAbout() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
-  const { data, updateSection } = useAdminData();
+  const { data, updateSection } =useAdminContext();
   const aboutData = data.about as AboutData;
 
   const updateLocalizedField = (lang: string, value: string) => {

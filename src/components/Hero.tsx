@@ -27,7 +27,7 @@ export default function Hero() {
     
     return localizedValue[language] || localizedValue.fr || "";
   };
-
+  const cvUrl = getText(hero?.cvLink);
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -126,9 +126,9 @@ export default function Hero() {
 
             {/* Bouton CV */}
             <div className="mt-8 flex flex-wrap justify-center md:justify-start gap-4">
-              {hero?.cvLink && (
+              {cvUrl && (
                 <a
-                  href={hero.cvLink}
+                  href={cvUrl}
                   className={`px-6 py-2 border rounded-md transition transform hover:scale-105 ${
                     isDark
                       ? "border-slate-400 text-slate-200 hover:bg-slate-700"
