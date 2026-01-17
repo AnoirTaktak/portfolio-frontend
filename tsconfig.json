@@ -15,7 +15,9 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "noEmitOnError": false,
+    
   },
   "include": ["src", "vite.config.ts", "vite.config.*"],
   "references": [{ "path": "./tsconfig.node.json" }]
