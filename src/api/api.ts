@@ -15,7 +15,7 @@ import {
 
 // Configuration de l'instance Axios
 const api = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: "",
 });
 
 api.interceptors.request.use((config) => {

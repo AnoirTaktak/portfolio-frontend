@@ -1,23 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio-frontend</title>
-    <script>
-  (function() {
-    try {
-      var t = localStorage.getItem('theme');
-      if (t === 'dark') document.documentElement.classList.add('dark');
-      else if (t === 'light') document.documentElement.classList.remove('dark');
-      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.documentElement.classList.add('dark');
-      }
-    } catch(e) {}
-  })();
-</script>
+    
+    <title>Anoir Taktak | Développeur Fullstack</title>
+    <meta name="description" content="Développeur Fullstack passionné par la création d'applications web modernes et performantes. Découvrez mes projets et compétences." />
 
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anoirtaktak.com/" />
+    <meta property="og:title" content="Anoir Taktak | Portfolio Développeur" />
+    <meta property="og:description" content="Explorez mes réalisations techniques et mon expertise en développement web." />
+    <meta property="og:image" content="https://anoirtaktak.com/og-image.jpg" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Anoir Taktak | Portfolio Développeur" />
+    <meta property="twitter:description" content="Développeur Fullstack : React, Node.js, TypeScript." />
+    <meta property="twitter:image" content="https://anoirtaktak.com/og-image.jpg" />
+
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'dark') document.documentElement.classList.add('dark');
+          else if (t === 'light') document.documentElement.classList.remove('dark');
+          else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch(e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
